@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Token Launch Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css"></head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span><div><h1>TOKEN LAUNCH RADAR</h1>
+  <p>Which protocol still records no token — and what its launch would be worth</p></div></div>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+<section class="model" id="model"></section>
+<section class="controls">
+  <input id="q" type="search" placeholder="Search protocol or chain…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <select id="sort" aria-label="Sort">
+    <option value="implied">Sort: implied value ↓</option>
+    <option value="tvl">Sort: TVL ↓</option>
+    <option value="growth">Sort: 7-day growth ↓</option>
+    <option value="age">Sort: longest tracked ↓</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="wl"> Watchlist only (40)</label>
+  <span id="count" class="count"></span>
+</section>
+<div class="wrap">
+  <section class="board">
+    <table><thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+    <th class="num">TVL</th><th class="num">7d</th><th class="num">Implied value</th><th>Farm in one line</th></tr></thead>
+    <tbody id="rows"></tbody></table>
+  </section>
+  <aside class="detail" id="detail"><p class="hint">Click any row for its detail view: value breakdown, farm plan and costs.</p></aside>
+</div>
+<section class="note">
+  <h2>How to read this radar</h2>
+  <p><b>“Records no token” is not proof a protocol has none</b> — it is what DefiLlama records in the sealed snapshot (as of <span id="asof"></span>). The implied value is this entry’s own claim from the snapshot’s figures, never a prediction that a token will launch, or when. Protocols whose token already trades (416 of them) are set aside, not ranked. Wrapped, staked, bridged and exchange products are set aside too: they are not a launch of their own.</p>
+  <p><b>Farm before the snapshot, not after the announcement.</b> Airdrops reward wallets that used the protocol for weeks before any token is announced. Start with $50–$500, repeat weekly for 8–12 weeks, keep the position open, and record every transaction hash.</p>
+</section>
+</main>
+<footer>Token Launch Radar · data: DefiLlama snapshot, sealed 2026-11-14 · implied values are the entry’s model, not financial advice.</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body></html>
